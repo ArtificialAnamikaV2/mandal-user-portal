@@ -1,0 +1,29 @@
+services:
+  mandal-user-portal:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mandal-user-portal
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - DB_HOST=mysql
+      - DB_PORT=3306
+      - DB_USER=app
+      - DB_PASSWORD=MySQL_INUl7swWvfBWNinFybRqn3xsSvhfPhVd
+      - DB_NAME=app
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.mandal-user-portal.rule=Host(`user.artificialanant.cloud`)"
+      - "traefik.http.routers.mandal-user-portal.entrypoints=websecure"
+      - "traefik.http.routers.mandal-user-portal.tls=true"
+      - "traefik.http.routers.mandal-user-portal.tls.certresolver=letsencrypt"
+      - "traefik.http.services.mandal-user-portal.loadbalancer.server.port=3000"
+
+networks:
+  proxy:
+    external: true
